@@ -1,13 +1,31 @@
 import React from 'react';
+import Image from 'next/image';
 
 interface SmallCategoryCardProps {
   title: string;
+  imageSrc?: string;
 }
 
-export default function SmallCategoryCard({ title }: SmallCategoryCardProps) {
+export default function SmallCategoryCard({ title, imageSrc }: SmallCategoryCardProps) {
   return (
-    <div className="bg-orange-800 rounded-lg border border-yellow-400 h-24 flex items-end p-2 text-white shadow-md">
-      <span className="font-bold italic">{title}</span>
+    <div className="relative w-full h-20 rounded-lg border-2 border-yellow-400 overflow-hidden shadow-md">
+      {/* Зображення займає всю картку */}
+      {imageSrc && (
+        <Image 
+          src={imageSrc} 
+          alt={title} 
+          fill 
+          className="object-cover z-0" 
+        />
+      )}
+
+      {/* Градієнт для видимості тексту */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10" />
+
+      {/* Текст поверх зображення */}
+      <div className="absolute bottom-0 left-0 right-0 z-20 p-2 text-white">
+        <span className="font-bold italic text-sm">{title}</span>
+      </div>
     </div>
   );
 }
