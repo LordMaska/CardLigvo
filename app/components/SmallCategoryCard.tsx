@@ -4,11 +4,12 @@ import Image from 'next/image';
 interface SmallCategoryCardProps {
   title: string;
   imageSrc?: string;
+  href?: string;
 }
 
-export default function SmallCategoryCard({ title, imageSrc }: SmallCategoryCardProps) {
+export default function SmallCategoryCard({ title, imageSrc, href = '#' }: SmallCategoryCardProps) {
   return (
-    <div className="relative w-full h-20 rounded-lg border-2 border-yellow-400 overflow-hidden shadow-md">
+    <a href={href} className="relative w-full h-20 rounded-lg border-2 border-yellow-400 overflow-hidden shadow-md block hover:shadow-lg hover:scale-105 hover:border-yellow-300 transition-all cursor-pointer">
       {/* Зображення займає всю картку */}
       {imageSrc && (
         <Image 
@@ -26,6 +27,6 @@ export default function SmallCategoryCard({ title, imageSrc }: SmallCategoryCard
       <div className="absolute bottom-0 left-0 right-0 z-20 p-2 text-white">
         <span className="font-bold italic text-sm">{title}</span>
       </div>
-    </div>
+    </a>
   );
 }

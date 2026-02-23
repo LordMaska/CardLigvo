@@ -5,11 +5,12 @@ interface ArticleCardProps {
   title: string;
   description: string;
   imageSrc?: string;
+  href?: string;
 }
 
-export default function ArticleCard({ title, description, imageSrc }: ArticleCardProps) {
+export default function ArticleCard({ title, description, imageSrc, href = '#' }: ArticleCardProps) {
   return (
-    <div className="bg-white rounded-xl overflow-hidden shadow-lg border border-yellow-500/30 flex flex-col">
+    <a href={href} className="bg-white rounded-xl overflow-hidden shadow-lg border border-yellow-500/30 flex flex-col hover:shadow-2xl hover:scale-105 hover:border-yellow-400 transition-all block cursor-pointer">
       
       {/* Місце для картинки */}
       {/* ВАЖЛИВО: Для Next Image з параметром fill, батьківський div МАЄ мати клас relative */}
@@ -30,6 +31,6 @@ export default function ArticleCard({ title, description, imageSrc }: ArticleCar
         <p className="text-sm text-gray-600">{description}</p>
       </div>
       
-    </div>
+    </a>
   );
 }
