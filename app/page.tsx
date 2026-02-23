@@ -10,7 +10,7 @@ export default function Home() {
       <Header />
 
       {/* ОСНОВНИЙ КОНТЕНТ */}
-      <main className="flex-grow max-w-7xl mx-auto w-full p-6 flex flex-col gap-8">
+      <main className="flex-grow max-w-7xl mx-auto w-full p-2 flex flex-col gap-8">
         <CategorySection />
         <ArticlesSection />
       </main>
