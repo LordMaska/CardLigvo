@@ -1,20 +1,37 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 interface ArticleCardProps {
   title: string;
   description: string;
   imageSrc?: string;
-  href?: string;
+  onClick?: () => void;
 }
 
-export default function ArticleCard({ title, description, imageSrc, href = '#' }: ArticleCardProps) {
+export default function ArticleCard({ title, description, imageSrc, onClick }: ArticleCardProps) {
+  const handleClick = () => {
+    // Добавляємо невелику затримку перед переходом для гладкої анімації
+    if (onClick) {
+      setTimeout(() => onClick(), 100);
+    }
+  };
+
   return (
-    <a href={href} className="bg-white rounded-xl overflow-hidden shadow-lg border border-yellow-500/30 flex flex-col hover:shadow-2xl hover:scale-105 hover:border-yellow-400 transition-all block cursor-pointer">
-      
+    <motion.button 
+      onClick={handleClick}
+      className="bg-white rounded-xl overflow-hidden shadow-lg border border-yellow-500/30 flex flex-col hover:shadow-2xl hover:border-yellow-400 block cursor-pointer w-full text-left"
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ duration: 0.3 }}
+    >
       {/* Місце для картинки */}
       {/* ВАЖЛИВО: Для Next Image з параметром fill, батьківський div МАЄ мати клас relative */}
-      <div className="bg-gray-800 h-48 w-full relative">
+      <motion.div 
+        className="bg-gray-800 h-48 w-full relative overflow-hidden"
+      >
         {imageSrc && (
           <Image 
             src={imageSrc} 
@@ -23,7 +40,7 @@ export default function ArticleCard({ title, description, imageSrc, href = '#' }
             className="object-cover" 
           />
         )}
-      </div>
+      </motion.div>
 
       {/* Текстова частина */}
       <div className="p-4 flex flex-col gap-2">
@@ -31,6 +48,6 @@ export default function ArticleCard({ title, description, imageSrc, href = '#' }
         <p className="text-sm text-gray-600">{description}</p>
       </div>
       
-    </a>
+    </motion.button>
   );
 }
