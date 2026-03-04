@@ -8,7 +8,7 @@ export default function CategorySection() {
   const { navigateTo } = usePageContext();
 
   return (
-    <section className="flex flex-col gap-4 bg-white/80 rounded-lg p-2 shadow-lg">
+    <section className="flex flex-col gap-4 bg-white/80 dark:bg-gray-800/80 rounded-lg p-2 shadow-lg">
       {/* Сітка карток в один ряд */}
       <div className="w-full grid grid-cols-6 gap-3">
         {/* 8 карток категорій */}

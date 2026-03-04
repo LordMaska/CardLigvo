@@ -8,6 +8,7 @@ import ArticlesSection from './components/ArticlesSection';
 import ArticleDetail from './components/ArticleDetail';
 import CardsPage from './components/CardsPage';
 import { PageProvider, usePageContext } from './context/PageContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 function HomeContent() {
   const { currentPage } = usePageContext();
@@ -41,7 +42,7 @@ function PageContent() {
 
 function HomeInner() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#e5e5e5]">
+    <div className="min-h-screen flex flex-col bg-[#e5e5e5] dark:bg-[#0a0a0a]">
       <Header />
 
       {/* ОСНОВНИЙ КОНТЕНТ */}
@@ -56,8 +57,10 @@ function HomeInner() {
 
 export default function Home() {
   return (
-    <PageProvider>
-      <HomeInner />
-    </PageProvider>
+    <ThemeProvider>
+      <PageProvider>
+        <HomeInner />
+      </PageProvider>
+    </ThemeProvider>
   );
 }

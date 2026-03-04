@@ -76,18 +76,18 @@ export default function ArticleDetail({ articleId = '1' }: ArticleDetailProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.4, ease: 'easeOut' }}
       >
-        <h1 className="text-4xl font-bold italic text-gray-900">{article.title}</h1>
-        <p className="text-lg text-gray-600">{article.description}</p>
+        <h1 className="text-4xl font-bold italic text-gray-900 dark:text-gray-100">{article.title}</h1>
+        <p className="text-lg text-gray-600 dark:text-gray-400">{article.description}</p>
       </motion.div>
 
       {/* Контент статті з анімацією */}
       <motion.div 
-        className="bg-white rounded-xl p-6 shadow-lg border border-yellow-500/30"
+        className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-yellow-500/30"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.5, ease: 'easeOut' }}
       >
-        <p className="text-gray-700 leading-relaxed">
+        <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
           {article.content}
         </p>
       </motion.div>
